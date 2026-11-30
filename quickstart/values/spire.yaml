@@ -1,6 +1,12 @@
 # What kora requires of SPIRE. Everything else is the chart default. The
 # Makefile sets the trust domain and cluster name.
 spire-server:
+  # A 1s entry cache reload and the agent's 1s sync give a cold agent its
+  # identity about 2s after kora binds a pool pod to it.
+  experimental:
+    enabled: true
+    cacheReloadInterval: 1s
+    eventsBasedCache: true
   controllerManager:
     identities:
       clusterSPIFFEIDs:
@@ -15,6 +21,9 @@ spire-server:
         - spire-system:spire-agent
 
 spire-agent:
+  experimental:
+    enabled: true
+    syncInterval: 1s
   # Every node that runs kora or agent pods needs a SPIRE agent.
   tolerations:
     - operator: Exists
